@@ -1,0 +1,11 @@
+﻿order_id,order_date,order_status,order_updated_at,customer_id,customer_name,customer_city,customer_state,customer_dob,product_id,product_name,category,brand,quantity,unit_price,discount,payment_method_id,payment_method,payment_provider,shipping_method
+ORD02001,2026-07-01,Processing,2026-07-02 09:00:00,CUST505,Kabir M. Mehta,Mumbai,Maharashtra,1990-04-08,PROD101,Smartphone,Electronics,Samsung,1,24999.0,1000.0,PAY001,UPI,PhonePe,Express
+ORD02002,2026-07-02,Shipped,2026-07-03 10:30:00,CUST506,Meera Nair,Bengaluru,Karnataka,1993-06-25,PROD102,Wireless Earbuds,Electronics,boAt,2,1999.0,200.0,PAY002,Credit Card,HDFC Bank,Standard
+ORD02003,2026-07-03,Delivered,2026-07-04 11:15:00,CUST519,Sana Ali,Coimbatore,Tamil Nadu,1994-01-29,PROD301,Air Fryer,Home & Kitchen,Philips,1,8999.0,500.0,PAY003,Debit Card,SBI,Same Day
+ORD02004,2026-07-04,Processing,2026-07-05 12:20:00,CUST520,Rohan Kulkarni,Nagpur,Maharashtra,1991-03-22,PROD401,Face Moisturizer,Beauty,Nivea,2,499.0,0.0,PAY004,Wallet,Amazon Pay,Standard
+ORD02005,2026-07-05,Delivered,2026-07-06 13:10:00,CUST521,Pooja Shetty,Mangaluru,Karnataka,1993-10-10,PROD501,Fiction Novel,Books,Penguin,1,399.0,50.0,PAY005,Net Banking,ICICI Bank,Express
+ORD01005,2026-01-22,Delivered,2026-07-07 08:00:00,CUST505,Kabir Mehta,Mumbai,Maharashtra,1990-04-08,PROD202,Backpack,Fashion,Skybags,2,1799.0,100.0,PAY003,Debit Card,SBI,Standard
+ORD01006,2026-02-02,Shipped,2026-07-08 08:30:00,CUST506,Meera Nair,Kochi,Kerala,1993-06-25,PROD301,Air Fryer,Home & Kitchen,Philips,1,8999.0,400.0,PAY001,UPI,PhonePe,Express
+ORD01005,2026-01-22,Processing,2026-01-23 07:00:00,CUST505,Kabir Mehta,Mumbai,Maharashtra,1990-04-08,PROD202,Backpack,Fashion,Skybags,1,1799.0,0.0,PAY003,Debit Card,SBI,Standard
+ORD02003,2026-07-03,Delivered,2026-07-04 11:15:00,CUST519,Sana Ali,Coimbatore,Tamil Nadu,1994-01-29,PROD301,Air Fryer,Home & Kitchen,Philips,1,8999.0,500.0,PAY003,Debit Card,SBI,Same Day
+ORD02006,2026-07-06,Delivered,2026-07-07 14:00:00,CUST519,Sana Ali,Coimbatore,Tamil Nadu,1994-01-29,PROD103,Laptop,Electronics,HP,2,58999.0,130000.0,PAY002,Credit Card,HDFC Bank,Express

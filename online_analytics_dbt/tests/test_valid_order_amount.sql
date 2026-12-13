@@ -1,0 +1,7 @@
+
+SELECT *
+FROM {{ ref('silver_orders') }}
+WHERE QUANTITY <= 0
+   OR UNIT_PRICE < 0
+   OR DISCOUNT < 0
+   OR DISCOUNT > (QUANTITY * UNIT_PRICE)

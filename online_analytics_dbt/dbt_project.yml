@@ -1,24 +1,43 @@
+
 name: online_analytics_dbt
+version: "1.0.0"
+config-version: 2
 
 profile: online_analytics_dbt
 
-seed-paths: ["seeds"]
+vars:
+  batch_id: "Batch_01"
+
 model-paths: ["models"]
+snapshot-paths: ["snapshots"]
 macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+
 clean-targets:
   - "target"
   - "dbt_packages"
 
-seeds:
-  # Builds seeds into '<your_schema_name>_raw'
-  online_analytics_dbt:
-    +schema: raw
-
 models:
   online_analytics_dbt:
     +static_analysis: strict
-    # Materialize staging models as views, and marts as tables
+
     staging:
+      +schema: DBT_DEV
       +materialized: view
+
+    intermediate:
+      +schema: DBT_DEV
+      +materialized: view
+
+    silver:
+      +schema: SILVER
+      +materialized: incremental
+
     marts:
+      +schema: GOLD
       +materialized: table
+
+      aggregates:
+        +schema: GOLD
+        +materialized: table

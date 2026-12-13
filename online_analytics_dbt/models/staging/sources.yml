@@ -1,0 +1,10 @@
+
+version: 2
+
+sources:
+  - name: bronze
+    database: ONLINE_ANALYTICS_DB
+    schema: BRONZE
+    tables:
+      - name: orders_raw
+        description: "Raw online shopping order data ingested from CSV batches."

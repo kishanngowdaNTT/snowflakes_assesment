@@ -1,0 +1,12 @@
+
+{{ config(materialized='table') }}
+
+SELECT DISTINCT
+    HASH(PAYMENT_METHOD_ID) AS PAYMENT_KEY,
+    PAYMENT_METHOD_ID,
+    PAYMENT_METHOD,
+    PAYMENT_PROVIDER
+
+FROM {{ ref('silver_orders') }}
+
+WHERE PAYMENT_METHOD_ID IS NOT NULL

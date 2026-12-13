@@ -1,0 +1,18 @@
+
+{{ config(materialized='table') }}
+
+SELECT
+    p.CATEGORY,
+
+    COUNT(DISTINCT f.ORDER_ID) AS TOTAL_ORDERS,
+    SUM(f.QUANTITY) AS TOTAL_QUANTITY,
+    SUM(f.GROSS_AMOUNT) AS GROSS_SALES,
+    SUM(f.DISCOUNT_AMOUNT) AS TOTAL_DISCOUNT,
+    SUM(f.NET_AMOUNT) AS NET_SALES
+
+FROM {{ ref('fact_orders') }} f
+
+LEFT JOIN {{ ref('dim_product') }} p
+    ON f.PRODUCT_KEY = p.PRODUCT_KEY
+
+GROUP BY p.CATEGORY

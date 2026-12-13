@@ -1,0 +1,7 @@
+
+SELECT *
+FROM {{ ref('dim_customer') }}
+WHERE CUSTOMER_ID IS NULL
+   OR TRIM(CUSTOMER_ID) = ''
+   OR CUSTOMER_NAME IS NULL
+   OR TRIM(CUSTOMER_NAME) = ''

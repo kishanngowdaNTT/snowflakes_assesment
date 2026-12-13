@@ -1,0 +1,21 @@
+
+{{ config(materialized='table') }}
+
+SELECT
+    c.CUSTOMER_CITY,
+    c.CUSTOMER_STATE,
+
+    COUNT(DISTINCT f.ORDER_ID) AS TOTAL_ORDERS,
+    SUM(f.QUANTITY) AS TOTAL_QUANTITY,
+    SUM(f.GROSS_AMOUNT) AS GROSS_SALES,
+    SUM(f.DISCOUNT_AMOUNT) AS TOTAL_DISCOUNT,
+    SUM(f.NET_AMOUNT) AS NET_SALES
+
+FROM {{ ref('fact_orders') }} f
+
+LEFT JOIN {{ ref('dim_customer') }} c
+    ON f.CUSTOMER_KEY = c.CUSTOMER_KEY
+
+GROUP BY
+    c.CUSTOMER_CITY,
+    c.CUSTOMER_STATE

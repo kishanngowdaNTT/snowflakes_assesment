@@ -1,34 +1,41 @@
-with
+{{ config(materialized='view') }}
 
-source as (
+WITH source_data AS (
 
-    -- {# This references seed (CSV) data - try switching to {{ source('ecom', 'raw_orders') }} #}
-    select * from {{ ref('raw_orders') }}
+    SELECT *
+    FROM {{ source('bronze', 'orders_raw') }}
+    WHERE batch_id = '{{ var("batch_id") }}'
 
 ),
 
-renamed as (
+staged AS (
 
-    select
+    SELECT
+        TRIM(ORDER_ID) AS ORDER_ID,
+        ORDER_DATE,
+        {{ standardize_text('ORDER_STATUS') }} AS ORDER_STATUS,
+        ORDER_UPDATED_AT,
+        TRIM(CUSTOMER_ID) AS CUSTOMER_ID,
+        {{ standardize_text('CUSTOMER_NAME') }} AS CUSTOMER_NAME,
+        {{ standardize_text('CUSTOMER_CITY') }} AS CUSTOMER_CITY,
+        {{ standardize_text('CUSTOMER_STATE') }} AS CUSTOMER_STATE,
+        CUSTOMER_DOB,
+        TRIM(PRODUCT_ID) AS PRODUCT_ID,
+        {{ standardize_text('PRODUCT_NAME') }} AS PRODUCT_NAME,
+        {{ standardize_text('CATEGORY') }} AS CATEGORY,
+        {{ standardize_text('BRAND') }} AS BRAND,
+        QUANTITY,
+        UNIT_PRICE,
+        DISCOUNT,
+        PAYMENT_METHOD_ID,
+        PAYMENT_METHOD,
+        PAYMENT_PROVIDER,
+        BATCH_ID,
+        SOURCE_FILE,
+        INGESTION_TIMESTAMP
 
-        ----------  ids
-        id as order_id,
-        store_id as location_id,
-        customer as customer_id,
-
-        ---------- numerics
-        subtotal as subtotal_cents,
-        tax_paid as tax_paid_cents,
-        order_total as order_total_cents,
-        {{ cents_to_dollars('subtotal') }} as subtotal,
-        {{ cents_to_dollars('tax_paid') }} as tax_paid,
-        {{ cents_to_dollars('order_total') }} as order_total,
-
-        ---------- timestamps
-        cast(ordered_at as date) as order_date
-
-    from source
+    FROM source_data
 
 )
 
-select * from renamed
+SELECT * FROM staged

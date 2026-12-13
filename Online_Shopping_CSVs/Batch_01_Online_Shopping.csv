@@ -1,0 +1,26 @@
+﻿order_id,order_date,order_status,order_updated_at,customer_id,customer_name,customer_city,customer_state,customer_dob,product_id,product_name,category,brand,quantity,unit_price,discount,payment_method_id,payment_method,payment_provider
+ORD01001,2026-01-02,Delivered,2026-01-03 09:07:00,CUST501,Aarav Sharma,Bengaluru,Karnataka,1992-04-12,PROD101,Smartphone,Electronics,Samsung,1,24999.0,1000.0,PAY001,UPI,PhonePe
+ORD01002,2026-01-07,Shipped,2026-01-08 10:14:00,CUST502,Diya Patel,Ahmedabad,Gujarat,1994-08-21,PROD102,Wireless Earbuds,Electronics,boAt,2,1999.0,200.0,PAY002,Credit Card,HDFC Bank
+ORD01003,2026-01-12,Processing,2026-01-13 11:21:00,CUST503,Ishaan Rao,Hyderabad,Telangana,1990-02-03,PROD103,Laptop,Electronics,HP,1,58999.0,2500.0,PAY003,Debit Card,SBI
+ORD01004,2026-01-17,Cancelled,2026-01-18 12:28:00,CUST504,Ananya Iyer,Chennai,Tamil Nadu,1995-11-17,PROD201,Running Shoes,Fashion,Nike,1,4999.0,500.0,PAY004,Wallet,Amazon Pay
+ORD01005,2026-02-02,Returned,2026-02-03 13:35:00,CUST505,Kabir Mehta,Mumbai,Maharashtra,1990-04-08,PROD202,Backpack,Fashion,Skybags,2,1799.0,150.0,PAY005,Net Banking,ICICI Bank
+ORD01006,2026-02-07,Delivered,2026-02-08 14:42:00,CUST506,Meera Nair,Kochi,Kerala,1993-06-25,PROD301,Air Fryer,Home & Kitchen,Philips,1,8999.0,500.0,PAY001,UPI,PhonePe
+ORD01007,2026-02-12,Shipped,2026-02-13 15:49:00,CUST507,Vivaan Gupta,Jaipur,Rajasthan,1989-09-14,PROD302,Mixer Grinder,Home & Kitchen,Prestige,1,3499.0,250.0,PAY002,Credit Card,HDFC Bank
+ORD01008,2026-02-17,Processing,2026-02-18 16:56:00,CUST508,Sana Khan,Lucknow,Uttar Pradesh,1996-01-30,PROD401,Face Moisturizer,Beauty,Nivea,2,499.0,0.0,PAY003,Debit Card,SBI
+ORD01009,2026-03-02,Cancelled,2026-03-03 08:03:00,CUST509,Arjun Reddy,Vijayawada,Andhra Pradesh,1991-12-05,PROD501,Fiction Novel,Books,Penguin,1,399.0,50.0,PAY004,Wallet,Amazon Pay
+ORD01010,2026-03-07,Returned,2026-03-08 09:10:00,CUST510,Ira Kapoor,Noida,Uttar Pradesh,1996-10-20,PROD101,Smartphone,Electronics,Samsung,1,24999.0,1000.0,PAY005,Net Banking,ICICI Bank
+ORD01011,2026-03-12,Delivered,2026-03-13 10:17:00,CUST511,Neel Shah,Surat,Gujarat,1990-09-09,PROD102,Wireless Earbuds,Electronics,boAt,2,1999.0,200.0,PAY001,UPI,PhonePe
+ORD01012,2026-03-17,Shipped,2026-03-18 11:24:00,CUST512,Tara Das,Kolkata,West Bengal,1997-03-11,PROD103,Laptop,Electronics,HP,1,58999.0,2500.0,PAY002,Credit Card,HDFC Bank
+ORD01013,2026-04-02,Processing,2026-04-03 12:31:00,CUST513,Reyansh Joshi,Pune,Maharashtra,1992-07-19,PROD201,Running Shoes,Fashion,Nike,1,4999.0,500.0,PAY003,Debit Card,SBI
+ORD01014,2026-04-07,Cancelled,2026-04-08 13:38:00,CUST514,Myra Menon,Thiruvananthapuram,Kerala,1994-05-02,PROD202,Backpack,Fashion,Skybags,2,1799.0,150.0,PAY004,Wallet,Amazon Pay
+ORD01015,2026-04-12,Returned,2026-04-13 14:45:00,CUST515,Aditya Verma,Indore,Madhya Pradesh,1988-12-28,PROD301,Air Fryer,Home & Kitchen,Philips,1,8999.0,500.0,PAY005,Net Banking,ICICI Bank
+ORD01016,2026-04-17,Delivered,2026-04-18 15:52:00,CUST516,Kiara Singh,Chandigarh,Chandigarh,1998-02-16,PROD302,Mixer Grinder,Home & Kitchen,Prestige,1,3499.0,250.0,PAY001,UPI,PhonePe
+ORD01017,2026-05-02,Shipped,2026-05-03 16:59:00,CUST517,Dev Malhotra,Chandigarh,Chandigarh,1985-06-28,PROD401,Face Moisturizer,Beauty,Nivea,2,499.0,0.0,PAY002,Credit Card,HDFC Bank
+ORD01018,2026-05-07,Processing,2026-05-08 08:06:00,CUST518,Riya Bose,Bhubaneswar,Odisha,1995-09-07,PROD501,Fiction Novel,Books,Penguin,1,399.0,50.0,PAY003,Debit Card,SBI
+ORD01003,2026-01-03,Processing,2026-01-04 07:15:00,CUST503,Ishaan Rao,Hyderabad,Telangana,1990-02-03,PROD103,Laptop,Electronics,HP,1,58999.0,2500.0,PAY002,Credit Card,HDFC Bank
+ORD01007,2026-02-03,Shipped,2026-02-04 09:20:00,CUST507,Vivaan Gupta,Jaipur,Rajasthan,1989-09-14,PROD302,Mixer Grinder,Home & Kitchen,Prestige,1,3499.0,250.0,PAY002,Credit Card,HDFC Bank
+ORD01901,2026-06-01,Delivered,2026-06-02 10:00:00,,Aarav Sharma,Bengaluru,Karnataka,1992-04-12,PROD101,Smartphone,Electronics,Samsung,1,24999.0,1000.0,PAY001,UPI,PhonePe
+ORD01902,2026-06-02,Delivered,2026-06-03 10:00:00,CUST502,Diya Patel,Ahmedabad,Gujarat,1994-08-21,PROD102,Wireless Earbuds,Electronics,boAt,0,1999.0,200.0,PAY001,UPI,PhonePe
+ORD01903,2026-06-03,Delivered,2026-06-04 10:00:00,CUST503,Ishaan Rao,Hyderabad,Telangana,1990-02-03,PROD103,Laptop,Electronics,HP,1,-100.0,2500.0,PAY001,UPI,PhonePe
+ORD01904,2026-06-04,Delivered,2026-06-05 10:00:00,CUST504,Ananya Iyer,Chennai,Tamil Nadu,1995-11-17,PROD201,Running Shoes,Fashion,Nike,1,499.0,700.0,PAY001,UPI,PhonePe
+ORD01905,2026-06-05,UNKNOWN_STATUS,2026-06-06 10:00:00,CUST508,Sana Khan,Lucknow,Uttar Pradesh,1996-01-30,PROD202,Backpack,Fashion,Skybags,2,1799.0,150.0,PAY001,UPI,PhonePe
