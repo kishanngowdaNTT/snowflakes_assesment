@@ -45,6 +45,7 @@ LEFT JOIN {{ ref('dim_date') }} d
 
 LEFT JOIN {{ ref('dim_customer') }} c
     ON o.CUSTOMER_ID = c.CUSTOMER_ID
+   AND c.IS_CURRENT = TRUE
 
 LEFT JOIN {{ ref('dim_product') }} p
     ON o.PRODUCT_ID = p.PRODUCT_ID

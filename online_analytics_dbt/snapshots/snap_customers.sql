@@ -5,19 +5,19 @@
     config(
         target_schema='GOLD',
         unique_key='CUSTOMER_ID',
-        strategy='timestamp',
-        updated_at='ORDER_UPDATED_AT',
-        invalidate_hard_deletes=True
+        strategy='check',
+        check_cols=[
+            'CUSTOMER_CITY',
+            'CUSTOMER_STATE'
+        ],
+        invalidate_hard_deletes=False
     )
 }}
 
 SELECT
     CUSTOMER_ID,
-    CUSTOMER_NAME,
     CUSTOMER_CITY,
-    CUSTOMER_STATE,
-    CUSTOMER_DOB,
-    ORDER_UPDATED_AT
+    CUSTOMER_STATE
 
 FROM {{ ref('int_customers') }}
 

@@ -1,40 +1,57 @@
 
 {{ config(materialized='table') }}
 
-WITH current_customers AS (
+WITH customer_history AS (
 
     SELECT
         CUSTOMER_ID,
-        CUSTOMER_NAME,
         CUSTOMER_CITY,
         CUSTOMER_STATE,
-        CUSTOMER_DOB,
         DBT_VALID_FROM,
         DBT_VALID_TO,
         DBT_SCD_ID
 
     FROM {{ ref('snap_customers') }}
 
-    WHERE DBT_VALID_TO IS NULL
+),
+
+latest_customer_attributes AS (
+
+    SELECT
+        CUSTOMER_ID,
+        CUSTOMER_NAME,
+        CUSTOMER_DOB
+
+    FROM {{ ref('int_customers') }}
 
 )
 
 SELECT
+
     ROW_NUMBER() OVER (
-        ORDER BY CUSTOMER_ID
+        ORDER BY
+            h.CUSTOMER_ID,
+            h.DBT_VALID_FROM,
+            h.DBT_SCD_ID
     ) AS CUSTOMER_KEY,
 
-    CUSTOMER_ID,
-    CUSTOMER_NAME,
-    CUSTOMER_CITY,
-    CUSTOMER_STATE,
-    CUSTOMER_DOB,
+    h.CUSTOMER_ID,
 
-    DBT_VALID_FROM AS EFFECTIVE_FROM,
-    DBT_VALID_TO AS EFFECTIVE_TO,
+    c.CUSTOMER_NAME,
 
-    TRUE AS IS_CURRENT,
+    h.CUSTOMER_CITY,
+    h.CUSTOMER_STATE,
 
-    DBT_SCD_ID AS CUSTOMER_VERSION_ID
+    c.CUSTOMER_DOB,
 
-FROM current_customers
+    h.DBT_VALID_FROM AS EFFECTIVE_FROM,
+    h.DBT_VALID_TO AS EFFECTIVE_TO,
+
+    IFF(h.DBT_VALID_TO IS NULL, TRUE, FALSE) AS IS_CURRENT,
+
+    h.DBT_SCD_ID AS CUSTOMER_VERSION_ID
+
+FROM customer_history h
+
+LEFT JOIN latest_customer_attributes c
+    ON h.CUSTOMER_ID = c.CUSTOMER_ID

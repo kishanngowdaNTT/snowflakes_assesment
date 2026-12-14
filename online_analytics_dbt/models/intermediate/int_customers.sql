@@ -12,7 +12,7 @@ WITH customer_records AS (
         ORDER_UPDATED_AT,
         INGESTION_TIMESTAMP
 
-    FROM {{ ref('int_orders_deduplicated') }}
+    FROM {{ ref('silver_orders') }}
 
     WHERE CUSTOMER_ID IS NOT NULL
       AND TRIM(CUSTOMER_ID) != ''
@@ -25,8 +25,9 @@ ranked_customers AS (
         *,
         ROW_NUMBER() OVER (
             PARTITION BY CUSTOMER_ID
-            ORDER BY ORDER_UPDATED_AT DESC,
-                     INGESTION_TIMESTAMP DESC
+            ORDER BY
+                ORDER_UPDATED_AT DESC,
+                INGESTION_TIMESTAMP DESC
         ) AS CUSTOMER_RANK
 
     FROM customer_records
