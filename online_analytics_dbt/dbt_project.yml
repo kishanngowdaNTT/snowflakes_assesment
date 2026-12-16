@@ -6,7 +6,7 @@ config-version: 2
 profile: online_analytics_dbt
 
 vars:
-  batch_id: "Batch_01"
+  batch_id: "{{ env_var('DBT_BATCH_ID', 'Batch_01') }}"
 
 model-paths: ["models"]
 snapshot-paths: ["snapshots"]
