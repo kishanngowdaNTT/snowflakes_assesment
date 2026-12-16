@@ -1,0 +1,14 @@
+
+online_analytics_dbt:
+  target: dev
+
+  outputs:
+    dev:
+      type: snowflake
+      account: "not needed"
+      user: "not needed"
+      role: ACCOUNTADMIN
+      database: ONLINE_ANALYTICS_DB
+      warehouse: ONLINE_ANALYTICS_WH
+      schema: DBT_DEV
+      threads: 8
